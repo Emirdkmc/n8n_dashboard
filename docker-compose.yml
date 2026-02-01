@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: n8n-dashboard:latest
+    container_name: n8n-dashboard
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - POSTGRES_URL=postgresql://appuser:Emr_0612@host.docker.internal:5432/remax_bot
+      - MOCK_DATA=false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
